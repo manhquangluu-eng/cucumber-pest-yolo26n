@@ -1,0 +1,60 @@
+BÁO CÁO SO SÁNH MODEL – 17/11/2026 10:39
+Thiết bị: Google sdk_gphone64_x86_64 (Android 15)
+Giao thức: cùng ảnh, cùng tiền xử lý (letterbox 114), CPU 4 luồng, warm-up 5 lần/model, thứ tự chạy xoay vòng; NMS IoU 0.5; mAP tính từ conf ≥ 0.010; P/R/F1 tại conf đã chọn, ghép cặp IoU 0.5; model gốc để so sánh: Gốc
+Tập ảnh: 152 ảnh test sạch của bộ Melon Cantaloupe Pest.
+Lưu ý: ứng dụng hiển thị tên lớp theo labels.txt của bộ dưa chuột. Tên lớp đúng theo thứ tự:
+Aphids -> Moths, Fruitfly -> Red-Melon-Beetle, Pumpkin-Beetle -> Whiteflies, Serpentine-leafminer -> aphid.
+
+== Thông tin model ==
+Chỉ số | Gốc | CAMPS+CC
+Kích thước file | 9.38 MB | 9.38 MB
+File model | yolo26n_goc.tflite | yolo26n_camps_chungcat.tflite
+Đầu vào | [1,3,416,416] NCHW FLOAT32 | [1,3,416,416] NCHW FLOAT32
+Đầu ra | [1, 8, 3549] CHANNELS_FIRST | [1, 8, 3549] CHANNELS_FIRST
+Số ảnh: 152 (có nhãn: 152) · Ngưỡng tin cậy: 0.25
+
+== Tốc độ trung bình / ảnh (152 ảnh) ==
+Chỉ số | Gốc | CAMPS+CC
+Tiền xử lý | 19.9 ms | 19.9 ms
+Suy luận | 33.4 ms | 33.3 ms
+Hậu xử lý (NMS) | 0.4 ms | 0.5 ms
+Tổng (trung bình) | 53.7 ms | 53.7 ms
+Suy luận (trung vị) | 33.0 ms | 33.0 ms
+Tổng (trung vị) | 53.1 ms | 53.3 ms
+FPS ước tính | 18.8 | 18.7
+Suy luận min–max | 31–53 ms | 30–52 ms
+
+== Kết quả nhận dạng (conf ≥ 0.25) ==
+Chỉ số | Gốc | CAMPS+CC
+Tổng số đối tượng | 1266 | 1297
+TB đối tượng / ảnh | 8.33 | 8.53
+Độ tin cậy TB | 0.560 | 0.524
+Ảnh có phát hiện | 144/152 | 149/152
+
+== Độ chính xác so với nhãn (152 ảnh, IoU 0.5) ==
+Chỉ số | Gốc | CAMPS+CC
+Precision | 65.7% | 62.5%
+Recall | 55.4% | 53.9%
+F1-score | 60.1% | 57.9%
+mAP@0.5 | 74.0% | 72.7%
+mAP@0.5:0.95 | 38.1% | 35.9%
+TP / FP / FN | 832 / 434 / 670 | 810 / 487 / 692
+
+== AP@0.5 theo lớp (số nhãn thật), tên lớp đã sửa ==
+Chỉ số | Gốc | CAMPS+CC
+Moths (6) | 87.5% | 86.8%
+Red-Melon-Beetle (39) | 91.0% | 90.3%
+Whiteflies (629) | 80.5% | 79.6%
+aphid (828) | 37.0% | 34.1%
+
+== Khoảng tin cậy 95% (bootstrap 1000 lần theo ảnh) ==
+Chỉ số | Gốc | CAMPS+CC
+mAP@0.5 [KTC 95%] | 74.0% [67.5–84.0] | 72.7% [66.1–81.4]
+mAP@0.5:0.95 [KTC 95%] | 38.1% [32.3–43.4] | 35.9% [28.7–40.5]
+
+== Chênh lệch so với Gốc (ghép cặp trên cùng ảnh) ==
+Δ mAP@0.5 | -1.3 [-4.5; +1.4] p=0.39
+Δ mAP@0.5:0.95 | -2.3 [-6.2; +0.1] p=0.20 -> chưa khác biệt có ý nghĩa
+
+== Độ trùng khớp giữa các model ==
+Gốc ↔ CAMPS+CC: 80.1% đối tượng trùng nhau (cùng lớp, IoU ≥ 0.5)

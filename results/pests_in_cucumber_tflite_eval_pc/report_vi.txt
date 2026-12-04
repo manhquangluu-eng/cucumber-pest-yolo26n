@@ -1,0 +1,79 @@
+BÁO CÁO SO SÁNH MODEL (MÁY TÍNH) – 04/11/2026 10:38
+Thiết bị: Windows 10 · Intel64 Family 6 Model 183 Stepping 1, GenuineIntel · Python 3.11.9
+Giao thức: cùng ảnh, cùng tiền xử lý (letterbox 114), CPU 4 luồng, warm-up 5 lần/model, thứ tự chạy xoay vòng; NMS IoU 0.5; mAP tính từ conf ≥ 0.010; P/R/F1 tại conf đã chọn, ghép cặp IoU 0.5; model gốc để so sánh: Gốc
+Thư mục ảnh: tập test sạch (112 ảnh)
+
+== Thông tin model ==
+Chỉ số | Gốc | CAMPS | Chưng cất | CAMPS+CC
+Kích thước file | 9.38 MB | 9.38 MB | 9.38 MB | 9.38 MB
+File model | yolo26n_goc.tflite | yolo26n_camps.tflite | yolo26n_chungcat.tflite | yolo26n_camps_chungcat.tflite
+Đầu vào | [1,3,416,416] NCHW FLOAT32 | [1,3,416,416] NCHW FLOAT32 | [1,3,416,416] NCHW FLOAT32 | [1,3,416,416] NCHW FLOAT32
+Đầu ra | [1, 9, 3549] CHANNELS_FIRST | [1, 9, 3549] CHANNELS_FIRST | [1, 9, 3549] CHANNELS_FIRST | [1, 9, 3549] CHANNELS_FIRST
+Số anchor | 3549 | 3549 | 3549 | 3549
+Số lớp | 5 | 5 | 5 | 5
+Số ảnh: 112 (có nhãn: 112) · Ngưỡng tin cậy: 0.25
+
+== Tốc độ trung bình / ảnh (112 ảnh) ==
+Chỉ số | Gốc | CAMPS | Chưng cất | CAMPS+CC
+Tiền xử lý | 1.5 ms | 1.5 ms | 1.5 ms | 1.6 ms
+Suy luận | 13.0 ms | 12.9 ms | 13.0 ms | 13.1 ms
+Hậu xử lý (NMS) | 0.3 ms | 0.3 ms | 0.3 ms | 0.3 ms
+Tổng (trung bình) | 14.8 ms | 14.7 ms | 14.8 ms | 14.9 ms
+Suy luận (trung vị) | 12.7 ms | 12.7 ms | 12.7 ms | 12.9 ms
+Tổng (trung vị) | 14.5 ms | 14.5 ms | 14.5 ms | 14.6 ms
+FPS ước tính | 69.1 | 69.0 | 69.0 | 68.5
+Suy luận min–max | 12–19 ms | 11–17 ms | 12–18 ms | 12–23 ms
+
+== Kết quả nhận dạng (conf ≥ 0.25) ==
+Chỉ số | Gốc | CAMPS | Chưng cất | CAMPS+CC
+Tổng số đối tượng | 123 | 137 | 130 | 139
+TB đối tượng / ảnh | 1.10 | 1.22 | 1.16 | 1.24
+Độ tin cậy TB | 0.660 | 0.689 ✓ | 0.673 | 0.663
+Ảnh có phát hiện | 92/112 | 97/112 | 91/112 | 98/112
+
+== Độ chính xác so với nhãn (112 ảnh, IoU 0.5) ==
+Chỉ số | Gốc | CAMPS | Chưng cất | CAMPS+CC
+Precision | 74.0% | 73.7% | 76.2% ✓ | 71.9%
+Recall | 41.7% | 46.3% ✓ | 45.4% | 45.9%
+F1-score | 53.4% | 56.9% ✓ | 56.9% | 56.0%
+mAP@0.5 | 62.0% | 66.1% ✓ | 64.9% | 65.3%
+mAP@0.5:0.95 | 44.0% | 45.3% | 46.0% | 46.7% ✓
+TP / FP / FN | 91 / 32 / 127 | 101 / 36 / 117 | 99 / 31 / 119 | 100 / 39 / 118
+
+== AP@0.5 theo lớp (số nhãn thật) ==
+Chỉ số | Gốc | CAMPS | Chưng cất | CAMPS+CC
+Aphids (44) | 55.9% | 54.5% | 57.6% ✓ | 53.8%
+Fruitfly (27) | 83.0% | 93.7% ✓ | 87.7% | 89.2%
+Pumpkin-Beetle (21) | 86.3% | 84.1% | 80.7% | 88.1% ✓
+Serpentine-leafminer (16) | 58.1% | 62.8% | 63.4% ✓ | 62.6%
+Whitefly (110) | 26.5% | 35.3% ✓ | 35.2% | 32.9%
+
+== Khoảng tin cậy 95% (bootstrap 1000 lần theo ảnh) ==
+Chỉ số | Gốc | CAMPS | Chưng cất | CAMPS+CC
+mAP@0.5 [KTC 95%] | 62.0% [49.2–69.8] | 66.1% [53.2–74.3] | 64.9% [51.6–73.7] | 65.3% [51.8–74.0]
+mAP@0.5:0.95 [KTC 95%] | 44.0% [33.4–50.4] | 45.3% [35.2–51.5] | 46.0% [35.2–52.0] | 46.7% [35.8–53.3]
+
+== Chênh lệch so với Gốc (ghép cặp trên cùng ảnh) ==
+Chỉ số | Gốc | CAMPS | Chưng cất | CAMPS+CC
+Δ mAP@0.5 | (gốc) | +4.1 [-1.3; +8.4] p=0.10 | +3.0 [-2.2; +7.5] p=0.23 | +3.4 [-3.5; +8.7] p=0.26
+Δ mAP@0.5:0.95 | (gốc) | +1.3 [-2.7; +5.0] p=0.53 | +2.0 [-2.1; +5.5] p=0.29 | +2.7 [-2.3; +6.8] p=0.23
+Kết luận (mAP@0.5:0.95) | – | chưa khác biệt có ý nghĩa | chưa khác biệt có ý nghĩa | chưa khác biệt có ý nghĩa
+
+== Độ trùng khớp giữa các model ==
+Gốc ↔ CAMPS: 76.9% đối tượng trùng nhau (cùng lớp, IoU ≥ 0.5)
+Gốc ↔ Chưng cất: 78.3% đối tượng trùng nhau (cùng lớp, IoU ≥ 0.5)
+Gốc ↔ CAMPS+CC: 76.3% đối tượng trùng nhau (cùng lớp, IoU ≥ 0.5)
+CAMPS ↔ Chưng cất: 77.9% đối tượng trùng nhau (cùng lớp, IoU ≥ 0.5)
+CAMPS ↔ CAMPS+CC: 77.5% đối tượng trùng nhau (cùng lớp, IoU ≥ 0.5)
+Chưng cất ↔ CAMPS+CC: 81.8% đối tượng trùng nhau (cùng lớp, IoU ≥ 0.5)
+
+KẾT LUẬN
+• Tốc độ TƯƠNG ĐƯƠNG (chênh < 3%, nằm trong sai số đo): Gốc 14.5 ms, CAMPS 14.5 ms, Chưng cất 14.5 ms, CAMPS+CC 14.6 ms.
+• mAP@0.5 cao nhất: CAMPS (66.1%).
+• mAP@0.5:0.95 cao nhất: CAMPS+CC (46.7%) – phản ánh độ khít của hộp.
+• Recall cao nhất: CAMPS (ít bỏ sót hơn); Precision cao nhất: Chưng cất (ít báo nhầm hơn); F1 tốt nhất: CAMPS.
+• Kiểm định so với Gốc (bootstrap 1000 lần, ghép cặp trên cùng ảnh):
+   – CAMPS: Δ mAP@0.5:0.95 = +1.3 [-2.7; +5.0] p=0.53 → chưa khác biệt có ý nghĩa
+   – Chưng cất: Δ mAP@0.5:0.95 = +2.0 [-2.1; +5.5] p=0.29 → chưa khác biệt có ý nghĩa
+   – CAMPS+CC: Δ mAP@0.5:0.95 = +2.7 [-2.3; +6.8] p=0.23 → chưa khác biệt có ý nghĩa
+⇒ Chưa model nào hơn Gốc một cách có ý nghĩa thống kê trên tập ảnh này; chênh lệch có thể do ngẫu nhiên.

@@ -1,0 +1,5 @@
+﻿model,file,P,R,F1,mAP50,mAP50_95,TP,FP,FN,mAP50_KTC_thap,mAP50_KTC_cao,mAP50_95_KTC_thap,mAP50_95_KTC_cao,delta_mAP50_95_so_voi_goc,p_value,tong_ms_trung_vi,suy_luan_ms_trung_vi,FPS
+Gốc,yolo26n_goc.tflite,73.98,41.74,53.37,61.97,44.04,91,32,127,49.21,69.82,33.38,50.39,0.0,1.0,14.47,12.69,69.1
+CAMPS,yolo26n_camps.tflite,73.72,46.33,56.9,66.08,45.29,101,36,117,53.15,74.34,35.15,51.53,1.26,0.528,14.5,12.73,69.0
+Chưng cất,yolo26n_chungcat.tflite,76.15,45.41,56.9,64.93,46.01,99,31,119,51.61,73.73,35.2,51.99,1.97,0.288,14.5,12.66,69.0
+CAMPS+CC,yolo26n_camps_chungcat.tflite,71.94,45.87,56.02,65.33,46.75,100,39,118,51.79,74.03,35.76,53.26,2.71,0.226,14.61,12.87,68.5

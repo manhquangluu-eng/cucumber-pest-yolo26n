@@ -1,0 +1,14 @@
+Pests in Cucumber (Roboflow v4, corrected labels): 4,182 images
+Source-image groups (union-find over SIFT-RANSAC and embedding-cosine matches): 705
+Original split: 418/437 test images (95.7%) have a rotated/flipped/cropped copy in train or valid.
+
+Clean split (groups assigned 6:2:2; valid/test keep one non-rotated copy per group;
+groups without such a copy moved to train; all copies kept in train):
+  train: 2,644 images from 496 groups, 4,050 objects
+         Aphids 857, Fruitfly 869, Pumpkin-Beetle 618, Serpentine-leafminer 386, Whitefly 1,320
+  valid:   110 images from 105 groups, 195 objects
+         Aphids 50, Fruitfly 31, Pumpkin-Beetle 19, Serpentine-leafminer 13, Whitefly 82
+  test:    112 images from 104 groups, 218 objects
+         Aphids 44, Fruitfly 27, Pumpkin-Beetle 21, Serpentine-leafminer 16, Whitefly 110
+  removed copies: 1,316
+Groups shared between sets: train-valid 0, train-test 0, valid-test 0.

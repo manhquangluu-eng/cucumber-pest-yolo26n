@@ -1,0 +1,30 @@
+{
+  "_ghi_chu": "Danh sach model de so sanh. Model 'default' la model GOC: cac model khac duoc so sanh chenh lech voi model nay. Them model moi: tao thu muc assets/models/<ten>/ chua file .tflite + labels.txt roi them 1 muc vao day.",
+  "default": "yolo26_original",
+  "models": [
+    {
+      "id": "yolo26_original",
+      "name": "YOLO26n – Gốc",
+      "short": "Gốc",
+      "dir": "models/yolo26_original",
+      "model": "models/yolo26_original/yolo26n_goc.tflite",
+      "description": "YOLO26n huấn luyện thường trên dataset_v3 (640, 100 epoch) · seed tốt nhất theo valid"
+    },
+    {
+      "id": "yolo26_customCamps",
+      "name": "YOLO26n – CAMPS",
+      "short": "CAMPS",
+      "dir": "models/yolo26_customCamps",
+      "model": "models/yolo26_customCamps/yolo26n_camps.tflite",
+      "description": "YOLO26n + tăng cường dữ liệu CAMPS (cùng số bước huấn luyện) · seed tốt nhất theo valid"
+    },
+    {
+      "id": "yolo26_customChungCat",
+      "name": "YOLO26n – Chưng cất",
+      "short": "Chưng cất",
+      "dir": "models/yolo26_customChungCat",
+      "model": "models/yolo26_customChungCat/yolo26n_chungcat.tflite",
+      "description": "YOLO26n chưng cất tri thức từ thầy YOLO26l (cùng cấu hình) · seed tốt nhất theo valid"
+    }
+  ]
+}

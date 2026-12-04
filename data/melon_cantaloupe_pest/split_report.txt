@@ -1,0 +1,14 @@
+Melon Cantaloupe Pest (raw Roboflow export, no preprocessing or augmentation): 4,758 images
+Source-image groups found by dedup_split.py: 760 (4,276 images belong to groups with >= 2 images)
+
+Clean split (groups assigned 6:2:2; valid/test keep one image per group):
+  train: 1,764 images from 456 groups; boxes: Whiteflies 6,838, aphid 1,954, Red-Melon-Beetle 789, Moths 342
+  valid:   152 images from 152 groups; boxes: aphid 1,099, Whiteflies 491, Red-Melon-Beetle 40, Moths 7
+  test:    152 images from 152 groups; boxes: aphid 828, Whiteflies 629, Red-Melon-Beetle 39, Moths 6
+  removed copies: 2,690
+No group is shared between sets.
+
+Caution: union-find merged chains of consecutive photos of the same scene into very large groups
+(largest group: 979 images). The grouping is therefore stricter than needed and the duplicate rate
+of the original split computed from these groups is overestimated; it is not reported in the paper.
+The cross-check against Pests in Cucumber (--extra) was not run for this split.

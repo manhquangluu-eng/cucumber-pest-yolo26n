@@ -1,0 +1,12 @@
+ultralytics==8.4.192
+torch
+torchvision
+opencv-python
+numpy
+pyyaml
+pycocotools
+scipy
+pandas
+matplotlib
+# CAMPS instance masks
+# MobileSAM: https://github.com/ChaoningZhang/MobileSAM
